@@ -494,3 +494,27 @@ else {
     [['▶ Begin Mission 1', hideOverlay], ['? How to play', showHelp]]);
 }
 requestAnimationFrame(frame);
+
+// Danger overlay (key D): every tile any living raider could strike next turn,
+// so positioning against the whole enemy force is one glance, not guesswork.
+function enemyThreatTiles() {
+  const threatened = new Map();
+  for (const foe of alive('enemy')) {
+    for (const tile of rangeTiles(foe)) threatened.set(key(tile.x, tile.y), tile);
+  }
+  return [...threatened.values()];
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'd' && e.key !== 'D') return;
+  if (state.rangeOverlay && state.threatShown) {
+    state.threatShown = false;
+    refreshOverlays();
+    toast('Danger overlay off', 900);
+  } else {
+    state.threatShown = true;
+    state.rangeOverlay = enemyThreatTiles();
+    toast('☠ Red corners: tiles raiders can strike', 1400);
+    logLine('Danger overlay: red corners mark every tile a raider can hit. Park fragile units outside them.');
+  }
+  renderPanels();
+});
