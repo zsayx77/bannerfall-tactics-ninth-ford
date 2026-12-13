@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bannerfall — Tactics of the Ninth Ford</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand"><span id="banner-mark">⚑</span><div><h1>BANNERFALL</h1><p>Tactics of the Ninth Ford</p></div></div>
+    <div id="mission-banner"><strong id="mission-name">Mission 1 · The Ninth Ford</strong><span id="objective">Rout the raiders</span></div>
+    <div id="round-box"><span>ROUND</span><strong id="round-num">1</strong></div>
+    <div id="score-box"><span>SCORE</span><strong id="score-num">0</strong></div>
+    <button id="help-btn" class="top-btn">? Help</button>
+    <button id="sound-btn" class="top-btn">♪ Sound</button>
+    <button id="restart-btn" class="top-btn">↻ Restart</button>
+  </header>
+  <main id="layout">
+    <section id="board-wrap">
+      <canvas id="board" width="816" height="612"></canvas>
+      <div id="phase-ribbon">Your move — Wren the Archer</div>
+      <div id="toast"></div>
+    </section>
+    <aside id="sidebar">
+      <section class="panel" id="turn-order-panel">
+        <h2>⚔ Turn Order <span>initiative</span></h2>
+        <ol id="turn-order"></ol>
+      </section>
+      <section class="panel" id="unit-panel">
+        <h2 id="unit-name">Select a unit</h2>
+        <div id="unit-body">Click a teal unit, or press Tab. Blue tiles are movement, red outlines are weapon range.</div>
+        <div id="ability-row"></div>
+        <div id="action-row">
+          <button id="wait-btn">⏳ Wait <kbd>Space</kbd></button>
+          <button id="undo-btn">↩ Undo move</button>
+        </div>
+      </section>
+      <section class="panel" id="forecast-panel">
+        <h2>◎ Combat Forecast</h2>
+        <div id="forecast-body">Hover or tap an enemy in range to preview damage, hit chance and the counterattack before you commit.</div>
+      </section>
+      <section class="panel" id="terrain-panel">
+        <h2>⛰ Terrain</h2>
+        <div id="terrain-body">Forest +2 DEF · Hill +1 DEF, +10 hit · Fort +3 DEF, heals · River blocks all but the ford.</div>
+      </section>
+      <section class="panel" id="log-panel">
+        <h2>✎ Battle Log</h2>
+        <ul id="battle-log"></ul>
+      </section>
+    </aside>
+  </main>
+  <footer id="hintbar">
+    <span><b>Mouse</b> select · move · attack</span><span><b>Arrows</b> cursor</span><span><b>Enter</b> confirm</span>
+    <span><b>Tab</b> next unit</span><span><b>Space</b> wait</span><span><b>Esc</b> cancel</span><span><b>H</b> help</span>
+    <span id="campaign-progress">Campaign ◆◇◇ &nbsp; 3 missions · survivors gain XP</span>
+  </footer>
+  <div id="overlay" class="hidden"><div id="overlay-card"></div></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
